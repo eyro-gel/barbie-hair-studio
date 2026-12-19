@@ -8,6 +8,21 @@
 
   var lang = document.documentElement.lang === "th" ? "th" : "en";
 
+  /* ---------- Language choice ---------- */
+
+  // Remember a language picked with a language link (data-lang), in local storage rather
+  // than a cookie. The script in the English home page's <head> reads it (AUTO_THAI in
+  // content.py), so a picked language wins over the browser's language next time.
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[data-lang]") : null;
+    if (!a) return;
+    try {
+      localStorage.setItem("bhs-lang", a.getAttribute("data-lang"));
+    } catch (err) {
+      /* storage blocked: the referrer check in the head script still keeps the choice for this visit */
+    }
+  });
+
   /* ---------- Data ---------- */
 
   // Thai baht per 100 g of hair (Feather 9D: per 200 strands), by length in inches.
