@@ -3,11 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5GSP4VBF"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
+  window.bhsLoadGoogleTag = function () {
+    if (window.bhsRedirecting) return;
+    window['ga-disable-G-QQ92QYS1WG'] = false;
+    gtag('consent', 'update', {analytics_storage: 'granted'});
+    if (window.bhsGoogleTag) return;
+    window.bhsGoogleTag = true;
+    gtag('js', new Date());
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5GSP4VBF';
+    document.head.appendChild(s);
+  };
+  window.bhsDenyGoogleTag = function () {
+    gtag('consent', 'update', {analytics_storage: 'denied'});
+    window['ga-disable-G-QQ92QYS1WG'] = true;
+  };
+  try { if (localStorage.getItem('bhs-consent') === 'granted') window.bhsLoadGoogleTag(); } catch (e) {}
 </script>
 <title>Page Not Found | Barbie Hair Studio</title>
 <meta name="robots" content="noindex">

@@ -9,13 +9,29 @@ var p=null;try{p=localStorage.getItem("bhs-lang")}catch(e){}
 var go=p==="th";
 if(!p){var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];
 for(var i=0;i<l.length;i++){var c=String(l[i]).slice(0,2).toLowerCase();if(c==="en")break;if(c==="th"){go=true;break}}}
-if(go)location.replace("th/"+location.search+location.hash);
+if(go){window.bhsRedirecting=true;location.replace("th/"+location.search+location.hash)}
 }catch(e){}})()</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5GSP4VBF"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
+  window.bhsLoadGoogleTag = function () {
+    if (window.bhsRedirecting) return;
+    window['ga-disable-G-QQ92QYS1WG'] = false;
+    gtag('consent', 'update', {analytics_storage: 'granted'});
+    if (window.bhsGoogleTag) return;
+    window.bhsGoogleTag = true;
+    gtag('js', new Date());
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5GSP4VBF';
+    document.head.appendChild(s);
+  };
+  window.bhsDenyGoogleTag = function () {
+    gtag('consent', 'update', {analytics_storage: 'denied'});
+    window['ga-disable-G-QQ92QYS1WG'] = true;
+  };
+  try { if (localStorage.getItem('bhs-consent') === 'granted') window.bhsLoadGoogleTag(); } catch (e) {}
 </script>
 <title>Barbie Hair Studio | Hair Extensions in Chiang Mai</title>
 <meta name="description" content="Premium virgin human hair extensions in Nimman, Chiang Mai: nano-tip, keratin bonds, mini k-tip and feather 9D, colour-matched and fitted by hand. Colour, balayage and treatments too.">
@@ -395,11 +411,20 @@ if(go)location.replace("th/"+location.search+location.hash);
       <div class="links">
         <a href="privacy/">Privacy Policy</a>
         <a href="terms/">Terms &amp; Conditions</a>
+        <button type="button" class="link-button" data-consent-open hidden>Cookie Settings</button>
         <a href="th/" lang="th" data-lang="th">ภาษาไทย</a>
       </div>
     </div>
   </div>
 </footer>
+<div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
+  <p class="label">Cookies</p>
+  <p class="consent-text">With your permission, Google Analytics sets cookies so we can see how visitors use this website. We don’t use advertising cookies. <a href="privacy/">Privacy Policy</a></p>
+  <div class="consent-actions">
+    <button type="button" class="btn btn--primary" data-consent="granted">Accept</button>
+    <button type="button" class="btn btn--outline" data-consent="denied">Decline</button>
+  </div>
+</div>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>

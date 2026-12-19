@@ -23,6 +23,79 @@
     }
   });
 
+  /* ---------- Cookie banner (Google Analytics consent) ---------- */
+
+  // The Google tag in <head> (GTM_ID in content.py) loads only after a visitor accepts.
+  // The choice is kept in local storage ("bhs-consent": "granted" or "denied"). "Cookie
+  // settings" in the footer reopens the banner; declining removes the Analytics cookies.
+  var consentBox = document.getElementById("consent");
+  if (consentBox && window.bhsLoadGoogleTag) {
+    var CONSENT_KEY = "bhs-consent";
+    var consent = null;
+    try {
+      consent = localStorage.getItem(CONSENT_KEY);
+    } catch (err) {
+      /* storage blocked: ask again on each page; nothing loads until the visitor accepts */
+    }
+
+    var showConsent = function (focus) {
+      consentBox.hidden = false;
+      requestAnimationFrame(function () {
+        consentBox.classList.add("is-in");
+      });
+      if (focus) consentBox.querySelector("button").focus();
+    };
+    var hideConsent = function () {
+      consentBox.classList.remove("is-in");
+      consentBox.hidden = true;
+    };
+    var clearAnalyticsCookies = function () {
+      var host = location.hostname;
+      var domains = ["", host, "." + host];
+      var parts = host.split(".");
+      if (parts.length > 2) domains.push("." + parts.slice(-2).join("."));
+      document.cookie.split(";").forEach(function (c) {
+        var name = c.split("=")[0].trim();
+        if (!/^_g(a|id|at)/.test(name)) return;
+        domains.forEach(function (d) {
+          document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + (d ? "; domain=" + d : "");
+        });
+      });
+    };
+    var choose = function (value) {
+      consent = value;
+      try {
+        localStorage.setItem(CONSENT_KEY, value);
+      } catch (err) {
+        /* kept for this page only */
+      }
+      hideConsent();
+      if (value === "granted") {
+        window.bhsLoadGoogleTag();
+      } else {
+        window.bhsDenyGoogleTag();
+        clearAnalyticsCookies();
+        // Analytics already running on this page (accepted earlier): reload so it stops at once.
+        if (window.bhsGoogleTag) location.reload();
+      }
+    };
+
+    consentBox.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-consent]");
+      if (b) choose(b.getAttribute("data-consent"));
+    });
+    consentBox.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && (consent === "granted" || consent === "denied")) hideConsent();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-consent-open]"), function (b) {
+      b.hidden = false;
+      b.addEventListener("click", function () {
+        showConsent(true);
+      });
+    });
+    if (consent !== "granted" && consent !== "denied") showConsent(false);
+  }
+
   /* ---------- Data ---------- */
 
   // Thai baht per 100 g of hair (Feather 9D: per 200 strands), by length in inches.

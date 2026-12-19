@@ -4,11 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5GSP4VBF"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
+  window.bhsLoadGoogleTag = function () {
+    if (window.bhsRedirecting) return;
+    window['ga-disable-G-QQ92QYS1WG'] = false;
+    gtag('consent', 'update', {analytics_storage: 'granted'});
+    if (window.bhsGoogleTag) return;
+    window.bhsGoogleTag = true;
+    gtag('js', new Date());
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5GSP4VBF';
+    document.head.appendChild(s);
+  };
+  window.bhsDenyGoogleTag = function () {
+    gtag('consent', 'update', {analytics_storage: 'denied'});
+    window['ga-disable-G-QQ92QYS1WG'] = true;
+  };
+  try { if (localStorage.getItem('bhs-consent') === 'granted') window.bhsLoadGoogleTag(); } catch (e) {}
 </script>
 <title>ข้อกำหนดและเงื่อนไข | Barbie Hair Studio</title>
 <meta name="description" content="ข้อกำหนดที่ใช้เมื่อคุณจองคิวหรือใช้บริการที่ Barbie Hair Studio และเมื่อใช้เว็บไซต์นี้">
@@ -109,11 +125,20 @@
       <div class="links">
         <a href="../privacy/">นโยบายความเป็นส่วนตัว</a>
         <a href="./">ข้อกำหนดและเงื่อนไข</a>
+        <button type="button" class="link-button" data-consent-open hidden>ตั้งค่าคุกกี้</button>
         <a href="../../terms/" lang="en" data-lang="en">English</a>
       </div>
     </div>
   </div>
 </footer>
+<div class="consent" id="consent" role="region" aria-label="การยินยอมใช้คุกกี้" hidden>
+  <p class="label">คุกกี้</p>
+  <p class="consent-text">หากคุณอนุญาต Google Analytics จะตั้งค่าคุกกี้เพื่อให้เราเห็นว่าผู้เข้าชมใช้งานเว็บไซต์อย่างไร เราไม่ใช้คุกกี้เพื่อการโฆษณา <a href="../privacy/">นโยบายความเป็นส่วนตัว</a></p>
+  <div class="consent-actions">
+    <button type="button" class="btn btn--primary" data-consent="granted">ยอมรับ</button>
+    <button type="button" class="btn btn--outline" data-consent="denied">ไม่ยอมรับ</button>
+  </div>
+</div>
 <script src="../../assets/js/main.js" defer></script>
 </body>
 </html>
