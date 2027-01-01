@@ -890,3 +890,9 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
   .all-prices th, .all-prices td { padding: 14px 12px; }
   .more-services ul { grid-template-columns: 1fr 1fr; }
 }
+.prices-fold { margin-top: 24px; text-align: center; }
+.prices-fold summary { display: inline-flex; cursor: pointer; list-style: none; }
+.prices-fold summary::-webkit-details-marker { display: none; }
+.prices-fold .when-open, .prices-fold[open] .when-closed { display: none; }
+.prices-fold[open] .when-open { display: inline; }
+.prices-fold .all-prices { text-align: left; }
